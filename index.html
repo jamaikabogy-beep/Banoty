@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى نور عيني</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+        }
+
+        /* الصفحة الأولى - بينك */
+        #page1 {
+            background-color: #FFC0CB;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* الصفحة الثانية - بيبي بلو */
+        #page2 {
+            background-color: #89CFF0;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* تصميم القلوب */
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.8);
+            font-size: 15px;
+            animation: floatHeart 3s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(15px, -15px) scale(1.2); }
+        }
+
+        .container {
+            z-index: 10;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .title-text {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .hint {
+            color: white;
+            font-weight: 300;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.9;
+        }
+
+        input {
+            padding: 12px 20px;
+            border-radius: 15px;
+            border: 2px solid white;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 20px;
+            width: 200px;
+        }
+
+        /* زر الإرسال المنور */
+        .submit-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff4d6d;
+            animation: glow 1.5s infinite alternate;
+            transition: 0.3s;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #ff4d6d; transform: scale(1); }
+            to { box-shadow: 0 0 20px #ff4d6d; transform: scale(1.05); }
+        }
+
+        /* نصوص الصفحة الثانية */
+        .title-italic {
+            color: white;
+            font-size: 3rem;
+            font-weight: 900;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        /* الزر اللامع في الصفحة الثانية */
+        .final-link {
+            background: linear-gradient(110deg, #dcdcdc, #ffffff, #dcdcdc);
+            background-size: 200% auto;
+            color: #555;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: shine 2s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1">
+        <div id="m-hearts-container"></div>
+        <div class="container">
+            <h1 class="title-text">حقك علي عيني يا نور عيني ❤️‍🩹</h1>
+            <label class="hint">دلوعه بابا اسمها ايه 😍</label>
+            <br>
+            <input type="text" id="passField" placeholder="...">
+            <br>
+            <button class="submit-btn" onclick="verify()">إرسال</button>
+        </div>
+    </div>
+
+    <div id="page2">
+        <div id="blue-hearts-container"></div>
+        <h1 class="title-italic">دوسي يا روح قلب بابا ❤️</h1>
+        <a href="https://vt.tiktok.com/ZSaNN6uLy/" class="final-link">حبيبت عمري اللي فات واللي جاي تدوس هنا 😉</a>
+    </div>
+
+    <script>
+        // دالة رسم حرف M بقلوب صغيرة
+        function drawM() {
+            const container = document.getElementById('m-hearts-container');
+            // مصفوفة نقاط تقريبية لحرف M (توزع القلوب لتكون بعيدة قليلاً)
+            const mPoints = [
+                {t:20, l:25}, {t:35, l:25}, {t:50, l:25}, {t:65, l:25}, {t:80, l:25}, // خط يسار
+                {t:30, l:35}, {t:45, l:45}, // مائل نازل
+                {t:30, l:55}, {t:20, l:65}, // مائل صاعد
+                {t:35, l:65}, {t:50, l:65}, {t:65, l:65}, {t:80, l:65}  // خط يمين
+            ];
+
+            mPoints.forEach(p => {
+                const h = document.createElement('div');
+                h.className = 'heart';
+                h.innerHTML = '❤️';
+                h.style.top = p.t + '%';
+                h.style.left = p.l + '%';
+                h.style.animationDelay = Math.random() + 's';
+                container.appendChild(h);
+            });
+        }
+
+        // دالة قلوب عشوائية للصفحة الثانية
+        function drawBlueHearts() {
+            const container = document.getElementById('blue-hearts-container');
+            for(let i=0; i<30; i++) {
+                const h = document.createElement('div');
+                h.className = 'heart';
+                h.innerHTML = '🤍'; // قلوب بيضاء في البيبي بلو
+                h.style.top = Math.random() * 90 + '%';
+                h.style.left = Math.random() * 90 + '%';
+                h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(h);
+            }
+        }
+
+        // تحقق من الباسورد
+        function verify() {
+            const val = document.getElementById('passField').value;
+            if(val === 'توتا') {
+                document.getElementById('page1').style.display = 'none';
+                document.getElementById('page2').style.display = 'flex';
+                drawBlueHearts();
+            } else {
+                alert("لا يا توتا ركزي يا بت ");
+            }
+        }
+
+        window.onload = drawM;
+    </script>
+</body>
+</html>
